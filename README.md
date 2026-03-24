@@ -46,6 +46,19 @@ python main.py
 - Bot recommends a model and asks for contact.
 - Bot forwards lead to manager chat.
 
+## Deploy on Railway
+
+Репозиторий: [tgbot_irobot](https://github.com/ekaterinasnegireva2-cyber/tgbot_irobot).
+
+1. В [Railway](https://railway.app) создай проект → **Deploy from GitHub** → выбери этот репозиторий.
+2. В сервисе открой **Variables** и добавь:
+   - `BOT_TOKEN` — токен из [@BotFather](https://t.me/BotFather);
+   - `MANAGER_CHAT_ID` — числовой Telegram ID менеджера (например через [@userinfobot](https://t.me/userinfobot)).
+3. Файл `railway.toml` задаёт **start command** `python main.py` и перезапуск при падении. HTTP healthcheck не используется (бот только polling).
+4. После деплоя смотри логи: должно быть «Бот запускается…» и запросы к `api.telegram.org` без ошибок.
+
+Локальный `.env` на Railway не нужен — только переменные в панели.
+
 ## Notes
 
 - This is MVP logic with simple score-based recommendation.

@@ -1,0 +1,9 @@
+# Railway: https://docs.railway.com/config-as-code/reference
+# Сервис без HTTP — healthcheck не задаём (бот работает через long polling).
+
+[build]
+builder = "RAILPACK"
+
+[deploy]
+startCommand = "python main.py"
+restartPolicyType = "ON_FAILURE"
